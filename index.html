@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
-<meta name="theme-color" content="#0f1220">
+<meta name="theme-color" content="#fff5f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Neonatologia — Examen Integrador</title>
@@ -25,20 +25,20 @@ window.MathJax = {
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <style>
 :root{
-  --bg:#0f1220; --bg2:#0b0e1a; --surf:#181c2e; --card:#1e2338; --card2:#232a42;
-  --txt:#e8eaf2; --muted:#9aa3bd; --accent:#6ea8fe; --accent2:#5ce2c0; --accent3:#c9a6ff;
-  --ok:#36d399; --bad:#fb7185; --warn:#fbbf24; --border:#2c3350; --shadow:rgba(0,0,0,.35);
+  --bg:#1a0e14; --bg2:#140a10; --surf:#271620; --card:#2c1825; --card2:#37202e;
+  --txt:#fbe9f0; --muted:#c79bac; --accent:#ff6f91; --accent2:#ffa6c1; --accent3:#ff8fb0;
+  --ok:#3ddc97; --bad:#ff5c7a; --warn:#ffc24b; --border:#4a2838; --shadow:rgba(0,0,0,.4);
 }
 html[data-theme="light"]{
-  --bg:#eef1f8; --bg2:#e3e8f4; --surf:#ffffff; --card:#ffffff; --card2:#f1f4fb;
-  --txt:#1b2138; --muted:#566080; --accent:#2f6bdd; --accent2:#0ea98a; --accent3:#7c4ddb;
-  --ok:#0f9d63; --bad:#d63a52; --warn:#b8780a; --border:#d4dbed; --shadow:rgba(30,40,80,.12);
+  --bg:#fff5f8; --bg2:#ffe7ef; --surf:#ffffff; --card:#ffffff; --card2:#fff0f5;
+  --txt:#3d1f2b; --muted:#9c6479; --accent:#e23e63; --accent2:#c2185b; --accent3:#d65a86;
+  --ok:#1f9d6b; --bad:#d62246; --warn:#cc7a00; --border:#f7d2de; --shadow:rgba(190,60,95,.16);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:radial-gradient(1200px 800px at 80% -10%, rgba(110,168,254,.10), transparent 60%),
-             radial-gradient(900px 700px at -10% 110%, rgba(92,226,192,.08), transparent 55%),
+  background:radial-gradient(1200px 800px at 80% -10%, rgba(255,111,145,.14), transparent 60%),
+             radial-gradient(900px 700px at -10% 110%, rgba(255,166,193,.10), transparent 55%),
              var(--bg);
   color:var(--txt);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -123,7 +123,7 @@ code{background:var(--card2);border:1px solid var(--border);border-radius:6px;pa
   min-height:44px; transition:background .15s,transform .05s; touch-action:manipulation;
 }
 .btn:active{transform:scale(.97)}
-.btn.primary{background:linear-gradient(180deg,var(--accent),#5b93ee);border-color:transparent;color:#08101f}
+.btn.primary{background:linear-gradient(180deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
 .btn.ghost{background:transparent}
 .btn.sm{padding:8px 12px;font-size:13px;min-height:38px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -173,7 +173,7 @@ code{background:var(--card2);border:1px solid var(--border);border-radius:6px;pa
 .wctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}
 .seg{display:inline-flex;border:1px solid var(--border);border-radius:11px;overflow:hidden;background:var(--card2)}
 .seg button{border:none;background:transparent;color:var(--muted);padding:9px 13px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px}
-.seg button.on{background:var(--accent);color:#08101f}
+.seg button.on{background:var(--accent);color:#fff}
 .field{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .field input[type=range]{accent-color:var(--accent);height:30px}
 .readout{font-variant-numeric:tabular-nums;background:var(--card2);border:1px solid var(--border);border-radius:11px;padding:9px 12px;font-size:14px;line-height:1.45}
@@ -1074,8 +1074,8 @@ WIDGETS['demo-grafico']=function(host){
 $('#menuBtn').onclick=()=>{ $('#sidebar').classList.toggle('open'); $('#scrim').classList.toggle('open'); };
 function closeDrawer(){ $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('open'); }
 $('#scrim').onclick=closeDrawer;
-function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); $('#themeBtn').textContent= t==='light'?'☀️':'🌙'; $('meta[name=theme-color]').setAttribute('content', t==='light'?'#eef1f8':'#0f1220'); }
-let theme='dark'; try{ theme=localStorage.getItem(LS_THEME)||'dark'; }catch(e){}
+function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); $('#themeBtn').textContent= t==='light'?'☀️':'🌙'; $('meta[name=theme-color]').setAttribute('content', t==='light'?'#fff5f8':'#1a0e14'); }
+let theme='light'; try{ theme=localStorage.getItem(LS_THEME)||'light'; }catch(e){}
 applyTheme(theme);
 $('#themeBtn').onclick=()=>{ theme=theme==='light'?'dark':'light'; applyTheme(theme); try{localStorage.setItem(LS_THEME,theme);}catch(e){} setTimeout(()=>{ if(window.__mjReady) typeset(contentEl); },30); };
 
